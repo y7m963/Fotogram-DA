@@ -1,0 +1,119 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  background-color: var(--page-background);
+  color: var(--text-color);
+  font-family: system-ui, sans-serif;
+}
+
+h1,
+p {
+  margin: 0;
+}
+
+.site-header,
+.site-footer {
+  background-color: var(--bar-background);
+}
+
+.site-brand,
+.album {
+  width: 100%;
+  max-width: var(--content-width);
+  margin-inline: auto;
+  padding-inline: var(--page-padding);
+}
+
+.site-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 80px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.site-brand::before {
+  content: "";
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #f8c56d, #f28a99 50%, #8aa7ef);
+  transform: rotate(12deg);
+}
+
+.album {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 72px;
+  padding-block: 64px;
+  text-align: center;
+}
+
+.album h1 {
+  font-size: 48px;
+  line-height: 1.15;
+}
+
+.site-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 112px;
+  padding: 24px var(--page-padding);
+  border-radius: 50% 50% 0 0 / 20px 20px 0 0;
+  text-align: center;
+  font-weight: 600;
+}
+
+.photo-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 1160px;
+}
+
+.photo-gallery:empty {
+  display: none;
+}
+
+.photo-thumbnail {
+  display: block;
+  width: 152px;
+  aspect-ratio: 1;
+  overflow: hidden;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  background-color: var(--bar-background);
+  cursor: pointer;
+}
+
+.photo-thumbnail:hover,
+.photo-thumbnail:focus-visible {
+  border-color: var(--focus-color);
+}
+
+.photo-thumbnail:focus-visible {
+  outline: 3px solid var(--focus-color);
+  outline-offset: 3px;
+}
+
+.photo-thumbnail img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
